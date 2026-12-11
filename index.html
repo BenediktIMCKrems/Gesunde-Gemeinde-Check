@@ -209,6 +209,7 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
 .duo .bar{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 62px}
 .scroll{overflow-x:auto}.rbody table{font-size:14px}.rbody td,.rbody th{padding:8px 6px}
 .join{background:var(--ytint);border-radius:14px;padding:20px}.join legend{float:left;width:100%;font-size:20px;color:var(--blue);margin-bottom:8px}.join legend+*{clear:both}.join .meet{background:var(--card)}
+table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}.m-acts .btn{min-height:38px;padding:6px 12px;font-size:15px}.m-acts .del{background:var(--bad)}
 .cnt{font-size:12px;font-weight:700;color:var(--blue);background:var(--soft);border-radius:99px;padding:1px 7px;white-space:nowrap}
 .seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:4px;gap:4px;margin-bottom:12px;flex-wrap:wrap}
 .seg button{font:inherit;font-weight:700;font-size:15px;border:0;background:transparent;border-radius:7px;padding:8px 14px;cursor:pointer;color:var(--mute);min-height:40px}
@@ -314,11 +315,7 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
             <div class="prog" aria-hidden="true"><span id="b-prog-t">Frage 1 von 6</span><span class="pbar"><i id="b-prog-i"></i></span></div>
 
             <fieldset class="q qstep" data-step="1"><legend>Welches Angebot haben Sie besucht? <span class="hint">Angebote der letzten 3 Monate</span></legend>
-              <div class="checks">
-                <label class="opt"><input type="radio" name="Angebot" value="Wandertag, 27.09.2026" required><span><i class="box"></i>Wandertag, 27.09.2026</span></label>
-                <label class="opt"><input type="radio" name="Angebot" value="Demenzvortrag, 05.10.2026"><span><i class="box"></i>Demenzvortrag, 05.10.2026</span></label>
-                <label class="opt"><input type="radio" name="Angebot" value="Kochkurs, 14.11.2026"><span><i class="box"></i>Kochkurs, 14.11.2026</span></label>
-              </div></fieldset>
+              <div class="checks" id="b-angebote"></div></fieldset>
 
             <fieldset class="q faces qstep" data-step="2" hidden><legend>Wie zufrieden waren Sie?</legend>
               <div class="opts">
@@ -416,7 +413,8 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
           <div class="chosen"><span><small>Ihre Gesunde Gemeinde</small><span data-chosen="a"></span></span><button class="btn btn-g" type="button" data-change="a">Ändern</button></div>
           <form id="f-ak" class="card" data-typ="ak" novalidate>
             <div class="q"><label class="l" for="a-proj">Projekt</label>
-              <input type="text" id="a-proj" name="Projekt" placeholder="z. B. Gesundheitstag 2026" required></div>
+              <input type="text" id="a-proj" name="Projekt" list="a-proj-list" placeholder="Maßnahme wählen oder eintippen" autocomplete="off" required><datalist id="a-proj-list"></datalist>
+              <p class="hint" style="margin:6px 0 0">Tipp: Wählen Sie eine hinterlegte Maßnahme, damit Umfrage und Evaluation zusammen ausgewertet werden.</p></div>
 
             <fieldset class="q"><legend>Zeitraum der Maßnahme <span class="hint">bei einer eintägigen Maßnahme zweimal dasselbe Datum</span></legend>
               <div class="pair">
@@ -541,7 +539,7 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
       <form id="f-role" class="card" novalidate>
         <fieldset class="q" style="margin-bottom:18px"><legend>Zu welcher Gruppe gehören Sie?</legend>
           <div class="role">
-            <label class="opt"><input type="radio" name="rolle" value="pg" required><span>„Tut gut!“ Programm Gemeinde<small>Daten auswerten und Berichte erstellen</small></span></label>
+            <label class="opt"><input type="radio" name="rolle" value="pg" required><span>„Tut gut!“ Office<small>Daten auswerten und Berichte erstellen</small></span></label>
             <label class="opt"><input type="radio" name="rolle" value="rl"><span>„Tut gut!“ Regionalkoordinator:innen<small>Fertige Berichte ansehen und als PDF herunterladen</small></span></label>
           </div></fieldset>
         <p class="err" id="r-err"></p>
@@ -563,7 +561,7 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
     </div>
   </section>
 
-  <!-- Programm Gemeinde -->
+  <!-- „Tut gut!“ Office -->
   <section class="view" id="v-programm">
     <div class="wrap page">
       <div class="dhead">
@@ -578,12 +576,14 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
             <div class="rtypes">
               <label class="opt"><input type="radio" name="rtyp" value="jo" checked><span>Jahresbericht Gemeinde<small>Kernaussagen, Zufriedenheit und alle Maßnahmen im Vergleich</small></span></label>
               <label class="opt"><input type="radio" name="rtyp" value="gl"><span>Jahresbericht für Bürgermeister:innen<small>Kompakt für Bürgermeister:in und Gemeinderat</small></span></label>
+              <label class="opt"><input type="radio" name="rtyp" value="ma"><span>Maßnahmenbericht<small>Auswertung einer einzelnen Maßnahme</small></span></label>
             </div></div>
           <div class="field"><label class="lbl" for="r-region">Region</label><select id="r-region"></select></div>
           <div class="field"><label class="lbl" for="r-gem">Gesunde Gemeinde</label><select id="r-gem"></select></div>
           <div class="pair" style="align-items:flex-start">
             <div class="field" style="flex:1"><label class="lbl" for="r-year">Jahr</label><select id="r-year"></select></div>
           </div>
+          <div class="field" id="r-mass-wrap" hidden><label class="lbl" for="r-mass">Maßnahme</label><select id="r-mass"></select></div>
           <button class="btn btn-p btn-lg" type="submit">Bericht erstellen</button>
         </form>
         <div>
@@ -608,10 +608,18 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
         <div><h2 class="ptitle">Berichte Ihrer Gesunden Gemeinde</h2><div class="status" data-status><i></i><span></span></div></div>
         <label class="toggle"><input type="checkbox" id="ak-sample" checked> Beispieldaten einbeziehen</label>
       </div>
+      <div class="card" style="margin-bottom:18px">
+        <div class="dhead" style="margin-bottom:6px"><h3 style="margin:0">Maßnahmen Ihrer Gemeinde</h3><button class="btn btn-o" type="button" id="mass-new">+ Neue Maßnahme</button></div>
+        <p class="hint" style="margin:0 0 12px">Diese Maßnahmen stehen Teilnehmer:innen in der Umfrage zur Auswahl (Maßnahmen der letzten 3 Monate) und dem Arbeitskreis bei der Evaluation.</p>
+        <div id="mass-list"></div>
+      </div>
       <div class="card">
         <div class="pair" style="justify-content:space-between;align-items:flex-end;margin-bottom:16px">
           <div><span class="hint">Ihre Gesunde Gemeinde</span><div style="font-size:22px;font-weight:800" id="akd-gem"></div></div>
-          <div style="min-width:150px"><label class="lbl" for="akd-year" style="font-size:15px;margin-bottom:6px">Jahr</label><select id="akd-year"></select></div>
+          <div class="pair" style="align-items:flex-end">
+            <div style="min-width:240px"><label class="lbl" for="akd-mass" style="font-size:15px;margin-bottom:6px">Maßnahme</label><select id="akd-mass"></select></div>
+            <div style="min-width:120px"><label class="lbl" for="akd-year" style="font-size:15px;margin-bottom:6px">Jahr</label><select id="akd-year"></select></div>
+          </div>
         </div>
         <div class="seg" id="akd-seg" role="group" aria-label="Berichtsversion wählen"></div>
         <div id="akd-rep"></div>
@@ -653,7 +661,7 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
   const REGIONS = Object.keys(GEM);
   const regionOf = g => REGIONS.find(r => GEM[r].includes(g)) || "";
   const AK_CODE = "1234";
-  const USERS = {pg: {mail: "programmgemeinde@noetutgut.at", label: "„Tut gut!“ Programm Gemeinde", home: "programm"},
+  const USERS = {pg: {mail: "office@noetutgut.at", label: "„Tut gut!“ Office", home: "programm"},
                  rl: {mail: "regionalkoordination@noetutgut.at", label: "„Tut gut!“ Regionalkoordinator:innen", home: "regionalleitung"},
                  ak: {label: "Arbeitskreis", home: "arbeitskreis"}};
   const PW = "tutgut";
@@ -666,6 +674,8 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
   const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("de-AT", {day:"2-digit", month:"2-digit", year:"numeric"}); };
   const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
+  // Startdaten: echte Antworten aus der Claude-Version (Stand 11.12.2026)
+  const SEED = {"antworten": [{"_id": "dm6pttccovlp031y747r", "antworten": {"Angebot": "Wandertag, 27.09.2026", "Gefallen": ["Sonstiges"], "Gefallen – Sonstiges": "x", "Kommt wieder": "Ja", "Nimmt etwas für den Alltag mit": "Ja", "Zufriedenheit": "Eher gut", "Zum ersten Mal dabei": "Ja"}, "gemeinde": "Hürm", "region": "Mostviertel", "ts": "2026-12-05T14:54:11.547Z", "typ": "buerger"}, {"_id": "ihxcbc8r0uye9nimipux", "antworten": {"Angebot": "Wandertag, 27.09.2026", "Nicht gefallen": ["Vortragende Person"], "Nimmt etwas für den Alltag mit": "Ja", "Themenwunsch für den Arbeitskreis": "dfdsfdfsd", "Wunsch": "x", "Zufriedenheit": "Eher nicht gut"}, "gemeinde": "Hofstetten-Grünau", "region": "NÖ Mitte", "ts": "2026-12-06T17:02:03.778Z", "typ": "buerger"}]};
   /* ---------- Speicher: Datenbank der Seite, sonst dieser Browser ---------- */
   const LS = {get(k){ try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } },
               set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }};
@@ -685,7 +695,7 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
       return "local";
     },
     async all(col) {
-      let out = LS.get("ggc_" + col).map(r => ({...r, _src: "local"}));
+      let out = LS.get("ggc_" + col).map(r => ({...r, _src: "local"})).concat((SEED[col] || []).map(r => ({...r, _src: "seed"})));
       const db = await getDb();
       if (db) {
         try {
@@ -819,6 +829,38 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
   });
   $("#logoutBtn").addEventListener("click", () => { role = null; akGem = null; try { sessionStorage.removeItem("ggc_role"); sessionStorage.removeItem("ggc_akgem"); } catch {} location.hash = ""; show(); });
 
+  /* ---------- Maßnahmen je Gemeinde (vom Arbeitskreis gepflegt) ---------- */
+  const DEFAULT_MASS = [{name: "Wandertag", datum: "27.09.2026"}, {name: "Demenzvortrag", datum: "05.10.2026"}, {name: "Kochkurs", datum: "14.11.2026"}];
+  const gid = g => g.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const LSO = {get() { try { return JSON.parse(localStorage.getItem("ggc_massnahmen") || "{}"); } catch { return {}; } }, set(v) { try { localStorage.setItem("ggc_massnahmen", JSON.stringify(v)); } catch {} }};
+  const massStore = {
+    async get(g) {
+      const id = gid(g), db = await getDb();
+      if (db) { try { const d = await Promise.race([db.doc("massnahmen/" + id).get(), new Promise((_, j) => setTimeout(() => j(0), 8000))]); if (d.exists && Array.isArray(d.data().list)) return d.data().list; } catch {} }
+      const loc = LSO.get()[id];
+      return Array.isArray(loc) ? loc : DEFAULT_MASS.map((x, i) => ({...x, id: "d" + i}));
+    },
+    async set(g, list) {
+      const id = gid(g), db = await getDb();
+      if (db && canWriteDb) { try { await db.doc("massnahmen/" + id).set({gemeinde: g, list, aktualisiert: new Date().toISOString()}); return "db"; } catch { canWriteDb = false; } }
+      const all = LSO.get(); all[id] = list; LSO.set(all); return "local";
+    }
+  };
+  const massLabel = x => `${x.name}, ${x.datum}`;
+  const deToDate = t => { const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(t || ""); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; };
+  const fillMeasures = async (k, g) => {
+    const list = (await massStore.get(g)).slice().sort((a, b) => (deToDate(b.datum) || 0) - (deToDate(a.datum) || 0));
+    if (k === "a") { $("#a-proj-list").innerHTML = list.map(x => `<option value="${esc(massLabel(x))}">`).join(""); return; }
+    const today = new Date(); today.setHours(23, 59, 59);
+    const from = new Date(today); from.setDate(from.getDate() - 92);
+    let show = list.filter(x => { const d = deToDate(x.datum); return d && d <= today && d >= from; });
+    if (!show.length) show = list.filter(x => { const d = deToDate(x.datum); return d && d <= today; });
+    const box = $("#b-angebote");
+    box.innerHTML = show.length ? show.map((x, i) => `<label class="opt"><input type="radio" name="Angebot" value="${esc(massLabel(x))}"${i === 0 ? " required" : ""}><span><i class="box"></i>${esc(massLabel(x))}</span></label>`).join("")
+      : `<input type="text" name="Angebot" placeholder="Name der Maßnahme" required aria-label="Besuchte Maßnahme"><p class="hint" style="margin:6px 0 0">Für Ihre Gemeinde sind noch keine Maßnahmen hinterlegt.</p>`;
+    const t = box.querySelector("input[type=text]"); if (t) t.addEventListener("change", () => reveal(2));
+  };
+
   /* ---------- Gemeindewahl ---------- */
   const chosen = {b: null, a: null, l: null};
   const chev = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -854,7 +896,7 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
                 a: {pick: "#a-pick-wrap", form: "#a-form-wrap", st: "#st-a", labels: ["Gemeinde wählen", "Evaluation"]}};
   const setStep = (k, n) => {
     const f = flow[k]; $(f.pick).hidden = n !== 0; $(f.form).hidden = n !== 1; stepper($(f.st), f.labels, n);
-    if (n === 1) { $(`[data-chosen=${k}]`).textContent = `${chosen[k]} · ${regionOf(chosen[k])}`; const cn = $(`[data-chosen-name=${k}]`); if (cn) cn.textContent = chosen[k]; }
+    if (n === 1) { $(`[data-chosen=${k}]`).textContent = `${chosen[k]} · ${regionOf(chosen[k])}`; const cn = $(`[data-chosen-name=${k}]`); if (cn) cn.textContent = chosen[k]; fillMeasures(k, chosen[k]); }
     window.scrollTo(0, 0);
   };
   for (const b of $$("[data-next]")) b.addEventListener("click", () => { const k = b.dataset.next; if (!chosen[k]) { $(`#${k}-pick-err`).textContent = "Bitte wählen Sie Ihre Gemeinde aus."; return; } setStep(k, 1); });
@@ -987,11 +1029,11 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
       sample: recs.some(r => r.sample)
     };
   };
-  const VARIANTS = {jo: "Jahresbericht Gemeinde", gl: "Jahresbericht für Bürgermeister:innen"};
-  const VSHORT = {jo: "Jahresbericht", gl: "Für Bürgermeister:innen"};
-  const normTyp = t => t === "gl" ? "gl" : "jo";
+  const VARIANTS = {jo: "Jahresbericht Gemeinde", gl: "Jahresbericht für Bürgermeister:innen", ma: "Maßnahmenbericht"};
+  const VSHORT = {jo: "Jahresbericht", gl: "Für Bürgermeister:innen", ma: "Maßnahme"};
+  const normTyp = t => t === "gl" || t === "ma" ? t : "jo";
   const isQ = () => false;
-  const family = () => ["jo", "gl"];
+  const family = t => t === "ma" ? ["ma"] : ["jo", "gl"];
   const deDate = s => { const m = /(\d{2})\.(\d{2})\.(\d{4})/.exec(s || "") || /(\d{2})\.(\d{4})/.exec(s || ""); if (!m) return 0; return m.length === 4 ? +new Date(+m[3], +m[2] - 1, +m[1]) : +new Date(+m[2], +m[1] - 1, 1); };
   const shortLauf = v => ({"Ja": "eingehalten", "Nein, verkürzt": "kürzer", "Nein, verlängert": "länger"})[v] || v || "–";
   const shortRes = v => ({"Nein": "im Rahmen", "Leicht": "leicht darüber", "Deutlich": "deutlich darüber"})[v] || v || "–";
@@ -1017,15 +1059,77 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
     rep.quartale = [1, 2, 3, 4].map(n => { const mm = metrics(recs.filter(r => inPeriod(r, year, n))); return {q: n, nB: mm.nB, pos: pct(mm.pos, mm.nB), nA: mm.nA, tn: mm.tnSum}; });
     return rep;
   };
+  // Einzelne Maßnahmen einer Gemeinde und eines Jahres (aus Umfragen und AK-Evaluationen)
+  const akMatches = (r, label, d) => {
+    if (r.antworten["Projekt"] === label) return true;
+    const s = deDate(r.antworten["Projektstart"]), e = deDate(r.antworten["Projektende"]);
+    return !!(d && s && e && d >= s && d <= e && norm(r.antworten["Projekt"] || "").split(/[ ,]/)[0] === norm(label).split(/[ ,]/)[0]);
+  };
+  const measuresOf = (all, gem, year) => {
+    const recs = all.filter(r => r.gemeinde === gem && inPeriod(r, year, 0)), map = new Map();
+    for (const r of recs) if (r.typ === "buerger" && r.antworten["Angebot"] && !map.has(r.antworten["Angebot"])) map.set(r.antworten["Angebot"], {label: r.antworten["Angebot"], d: deDate(r.antworten["Angebot"])});
+    for (const r of recs) if (r.typ === "ak" && r.antworten["Projekt"]) {
+      const l = r.antworten["Projekt"];
+      if (!map.has(l) && ![...map.values()].some(x => akMatches(r, x.label, x.d))) map.set(l, {label: l, d: deDate(r.antworten["Projektende"]) || deDate(r.antworten["Projektstart"])});
+    }
+    return [...map.values()].sort((a, b) => b.d - a.d || a.label.localeCompare(b.label, "de"));
+  };
+  const buildMeasureReport = (all, gem, year, label) => {
+    const d = deDate(label);
+    const recs = all.filter(r => r.gemeinde === gem && inPeriod(r, year, 0) && (r.typ === "buerger" ? r.antworten["Angebot"] === label : akMatches(r, label, d)));
+    const rep = buildReport(recs, "jo", gem, year);
+    return {...rep, typ: "ma", titel: VARIANTS.ma, zeitraum: label, massnahme: label, akDetails: recs.filter(r => r.typ === "ak").map(r => r.antworten)};
+  };
+  const measureOptions = (all, gem, year, sel) => {
+    const ms = measuresOf(all, gem, year);
+    return `<option value="">Alle Maßnahmen (Jahresbericht)</option>` + ms.map(x => `<option value="${esc(x.label)}"${x.label === sel ? " selected" : ""}>${esc(x.label)}</option>`).join("");
+  };
   const top = (obj, n = 5) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, n);
   const uniq = arr => { const m = new Map(); for (const t of arr || []) { const s = String(t).trim(); if (!s) continue; const k = s.toLowerCase().replace(/\s+/g, " ").replace(/[.!]+$/, ""); const e = m.get(k); if (e) e.n++; else m.set(k, {t: s, n: 1}); } return [...m.values()].sort((a, b) => b.n - a.n); };
   const ZU = ["Gut", "Eher gut", "Eher nicht gut", "Nicht gut"], ZUC = ["#5aa64a", "#a8c23f", "#e0a52a", "#d0644a"];
   const fmtN = n => Number(n || 0).toLocaleString("de-AT");
 
+  // Bericht für eine einzelne Maßnahme
+  const measureModel = rep => {
+    const m = rep.m, nB = m.nB || 0, S = [], ak = rep.akDetails || [];
+    S.push({t: "kpis", items: [[fmtN(nB), "Rückmeldungen von Teilnehmer:innen"], [nB ? pct(m.pos, nB) + " %" : "–", "zufrieden (gut/eher gut)"], [nB ? pct(m.wieder, nB) + " %" : "–", "kommen wieder"],
+      [nB ? pct(m.erst, nB) + " %" : "–", "zum ersten Mal dabei"], [nB ? pct(m.alltag, nB) + " %" : "–", "nehmen etwas für den Alltag mit"], [ak.length ? fmtN(ak.reduce((s, a) => s + (+a["Teilnehmer:innen"] || 0), 0)) : "–", "Teilnehmende laut Arbeitskreis"]]});
+    if (!nB && !ak.length) { S.push({t: "text", text: "Zu dieser Maßnahme liegen noch keine Daten vor."}); return S; }
+    const nn = n => n === 1 ? "1 Nennung" : n + " Nennungen";
+    const g1 = top(m.gef, 1)[0], n1 = top(m.ngef, 1)[0], facts = [];
+    if (nB) facts.push(`${pct(m.pos, nB)} % der ${nB} Teilnehmer:innen waren zufrieden; ${pct(m.wieder, nB)} % wollen wiederkommen.`);
+    if (g1) facts.push(`Am meisten geschätzt: ${g1[0]} (${nn(g1[1])}).`);
+    if (n1) facts.push(`Verbesserungsfeld laut Teilnehmer:innen: ${n1[0]} (${nn(n1[1])}).`);
+    for (const a of ak) {
+      const ok = a["Projekt durchgeführt"] === "Ja" && a["Laufzeit eingehalten"] === "Ja" && a["Ressourcen überschritten"] !== "Deutlich";
+      facts.push(`Arbeitskreis: Maßnahme ${ok ? "planmäßig umgesetzt" : "mit Abweichungen umgesetzt"}${(a["Gut gelaufen"] || []).length ? "; gut gelaufen: " + a["Gut gelaufen"].join(", ") : ""}.`);
+    }
+    if (!ak.length) facts.push("Für diese Maßnahme liegt noch keine Evaluation durch den Arbeitskreis vor.");
+    S.push({t: "h", text: "Kernaussagen"}, {t: "bullets", items: facts});
+    if (nB) S.push({t: "h", text: "Zufriedenheit der Teilnehmer:innen"}, {t: "stack", dist: ZU.map((z, i) => [z, m.zu[z] || 0, ZUC[i]]), total: nB},
+      {t: "h", text: "Was gefallen hat – und was nicht"}, {t: "duo", l: {title: "Hat gefallen", pairs: top(m.gef, 3), total: m.pos, c: "#5aa64a"}, r: {title: "Hat nicht gefallen", pairs: top(m.ngef, 3), total: nB - m.pos, c: "#d0644a"}},
+      {t: "h", text: "Wirkung bei den Teilnehmer:innen"}, {t: "bars", pairs: [["Nehmen etwas für den Alltag mit", m.alltag], ["Kommen wieder", m.wieder], ["Bringen jemanden mit", m.mit], ["Zum ersten Mal dabei", m.erst]], total: nB});
+    ak.forEach((a, i) => {
+      const w = (v, b) => v + (b ? ` – ${b}` : "");
+      const rows = [["Zeitraum", a["Projektstart"] === a["Projektende"] ? (a["Projektende"] || "–") : `${a["Projektstart"] || ""} – ${a["Projektende"] || ""}`],
+        ["Durchgeführt", w(a["Projekt durchgeführt"] || "–", a["Begründung Durchführung"])], ["Zeitrahmen", w(shortLauf(a["Laufzeit eingehalten"]), a["Begründung Laufzeit"])]];
+      if (a["Geplant: Zeit (Stunden)"] || a["Geplant: Personen"] || a["Geplant: Budget (€)"]) rows.push(["Geplante Ressourcen", `${fmtN(a["Geplant: Zeit (Stunden)"])} Std. · ${fmtN(a["Geplant: Personen"])} Personen · ${fmtN(a["Geplant: Budget (€)"])} €`]);
+      rows.push(["Ressourcen", w(shortRes(a["Ressourcen überschritten"]), a["Begründung Ressourcen"])], ["Teilnehmende", fmtN(a["Teilnehmer:innen"])],
+        ["Gut gelaufen", (a["Gut gelaufen"] || []).join(", ") || "–"], ["Weniger gut gelaufen", (a["Weniger gut gelaufen"] || []).join(", ") || "–"]);
+      if (a["Anmerkungen"]) rows.push(["Anmerkungen", a["Anmerkungen"]]);
+      S.push({t: "h", text: ak.length > 1 ? `Evaluation durch den Arbeitskreis (${i + 1})` : "Evaluation durch den Arbeitskreis"}, {t: "table", head: ["Frage", "Ergebnis"], rows});
+    });
+    const q2 = uniq(m.wuensche), q3 = uniq(m.themen);
+    if (q2.length) S.push({t: "h", text: "Wünsche und Anmerkungen der Teilnehmer:innen"}, {t: "quotes", items: q2.slice(0, 10)});
+    if (q3.length) S.push({t: "h", text: "Themenwünsche an den Arbeitskreis"}, {t: "quotes", items: q3.slice(0, 10)});
+    return S;
+  };
+
   // Ein Berichtsmodell, aus dem Vorschau und PDF gezeichnet werden
   const model = (rep, typ) => {
     typ = normTyp(typ);
     const m = rep.m, nB = m.nB || 0, nA = m.nA || 0, S = [];
+    if (typ === "ma") return measureModel(rep);
     S.push({t: "kpis", items: [[fmtN(nB), "Rückmeldungen von Teilnehmer:innen"], [nB ? pct(m.pos, nB) + " %" : "–", "zufrieden (gut/eher gut)"], [fmtN(nA), "Maßnahmen vom AK evaluiert"],
       [fmtN(m.tnSum), "Teilnehmende laut Arbeitskreis"], [nA ? pct(m.planOk || 0, nA) + " %" : "–", "Maßnahmen planmäßig umgesetzt"], [nB ? pct(m.erst, nB) + " %" : "–", "zum ersten Mal dabei"]]});
     if (!nB && !nA) { S.push({t: "text", text: "Für diese Gemeinde liegen im gewählten Jahr noch keine Daten vor."}); return S; }
@@ -1210,7 +1314,7 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
     } finally { pdfBusy = false; }
   };
 
-  /* ---------- Dashboard Programm Gemeinde ---------- */
+  /* ---------- Dashboard „Tut gut!“ Office ---------- */
   let allRecs = [], currentRep = null;
   const fillRegion = (sel, withAll) => { sel.innerHTML = (withAll ? '<option value="">Alle Regionen</option>' : "") + REGIONS.map(r => `<option>${esc(r)}</option>`).join(""); };
   fillRegion($("#r-region")); fillRegion($("#rl-region"), true);
@@ -1222,11 +1326,18 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
     const withData = GEM[r].find(g => counts[g]);
     $("#r-gem").value = GEM[r].includes(cur) ? cur : (withData || GEM[r][0]);
   };
-  $("#r-region").addEventListener("change", fillGem);
+  const fillMass = () => {
+    const isM = ($("#f-report").querySelector("[name=rtyp]:checked") || {}).value === "ma";
+    $("#r-mass-wrap").hidden = !isM; if (!isM) return;
+    const ms = measuresOf(allRecs, $("#r-gem").value, $("#r-year").value), cur = $("#r-mass").value;
+    $("#r-mass").innerHTML = ms.length ? ms.map(x => `<option value="${esc(x.label)}"${x.label === cur ? " selected" : ""}>${esc(x.label)}</option>`).join("") : `<option value="">Keine Maßnahmen in diesem Jahr</option>`;
+  };
+  $("#f-report").addEventListener("change", e => { if (["rtyp", "r-gem", "r-year"].includes(e.target.name || e.target.id)) fillMass(); });
+  $("#r-region").addEventListener("change", () => { fillGem(); fillMass(); });
   const yr = new Date().getFullYear();
   $("#r-year").innerHTML = [yr, yr - 1].map(y => `<option>${y}</option>`).join("");
   const loadRecs = async () => { const own = await store.all("antworten"); allRecs = own.concat($("#pg-sample").checked ? SAMPLE : []); setStatus(); };
-  $("#pg-sample").addEventListener("change", async () => { await loadRecs(); fillGem(); renderKpis(); renderLatest(); });
+  $("#pg-sample").addEventListener("change", async () => { await loadRecs(); fillGem(); fillMass(); renderKpis(); renderLatest(); });
   const renderKpis = () => {
     const B = allRecs.filter(r => r.typ === "buerger"), A = allRecs.filter(r => r.typ === "ak");
     const pos = B.filter(r => ["Gut", "Eher gut"].includes(r.antworten["Zufriedenheit"])).length;
@@ -1241,11 +1352,12 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
     const reps = (await store.all("berichte")).sort((a, b) => new Date(b.uebermittelt) - new Date(a.uebermittelt));
     $("#pg-sent").innerHTML = reps.length ? `<table class="stack"><thead><tr><th>Bericht</th><th>Gemeinde</th><th>Zeitraum</th><th>Übermittelt</th></tr></thead><tbody>${reps.map(r => `<tr><td>${esc(r.titel)}</td><td>${esc(r.gemeinde)}</td><td>${esc(r.zeitraum)}</td><td>${fmtDate(r.uebermittelt)}</td></tr>`).join("")}</tbody></table>` : `<p class="empty">Noch keine Berichte übermittelt.</p>`;
   };
-  const renderProgramm = async () => { await loadRecs(); fillGem(); renderKpis(); renderLatest(); renderSent(); };
+  const renderProgramm = async () => { await loadRecs(); fillGem(); fillMass(); renderKpis(); renderLatest(); renderSent(); };
   $("#f-report").addEventListener("submit", e => {
     e.preventDefault();
     const typ = e.target.querySelector("[name=rtyp]:checked").value;
-    currentRep = buildReport(allRecs, typ, $("#r-gem").value, $("#r-year").value);
+    if (typ === "ma" && !$("#r-mass").value) { toast("Für diese Gemeinde gibt es im gewählten Jahr keine Maßnahmen."); return; }
+    currentRep = typ === "ma" ? buildMeasureReport(allRecs, $("#r-gem").value, $("#r-year").value, $("#r-mass").value) : buildReport(allRecs, typ, $("#r-gem").value, $("#r-year").value);
     const box = $("#pg-preview");
     box.innerHTML = `<h3>Vorschau</h3><div class="report">${reportHTML(currentRep)}</div><div class="ractions"><button class="btn btn-p" type="button" id="send">An Regionalkoordinator:innen übermitteln</button><button class="btn btn-o" type="button" id="pdf1">Als PDF herunterladen</button></div>`;
     box.querySelector("#send").addEventListener("click", async ev => {
@@ -1259,24 +1371,29 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
   });
 
   /* ---------- Dashboard Regionalleitung ---------- */
-  let rlReps = [], rlSel = null, rlVar = null;
+  let rlReps = [], rlSel = null, rlVar = null, rlRecs = [], rlMass = "";
   const renderRLList = () => {
     const r = $("#rl-region").value;
     const rows = rlReps.filter(x => !r || x.region === r);
-    $("#rl-list").innerHTML = rows.length ? `<table><thead><tr><th>Gemeinde</th><th>Bericht</th><th>Zeitraum</th><th>Herkunft</th></tr></thead><tbody>${rows.map(x => `<tr class="click${rlSel === x._id ? " sel" : ""}" tabindex="0" data-id="${esc(x._id)}"><td><b>${esc(x.gemeinde)}</b><br><span class="hint">${esc(x.region)}</span></td><td>Jahresbericht${x.m && x.m.sample ? ' <span class="tag sample">Beispiel</span>' : ""}</td><td>${esc(x.zeitraum)}</td><td>${x.auto ? '<span class="tag auto">automatisch</span>' : `<span class="tag">übermittelt</span><br><span class="hint">${fmtDate(x.uebermittelt)}</span>`}</td></tr>`).join("")}</tbody></table>`
+    $("#rl-list").innerHTML = rows.length ? `<table><thead><tr><th>Gemeinde</th><th>Bericht</th><th>Zeitraum</th><th>Herkunft</th></tr></thead><tbody>${rows.map(x => `<tr class="click${rlSel === x._id ? " sel" : ""}" tabindex="0" data-id="${esc(x._id)}"><td><b>${esc(x.gemeinde)}</b><br><span class="hint">${esc(x.region)}</span></td><td>${x.typ === "ma" ? "Maßnahme: " + esc(x.massnahme || "") : "Jahresbericht"}${x.m && x.m.sample ? ' <span class="tag sample">Beispiel</span>' : ""}</td><td>${esc(x.zeitraum)}</td><td>${x.auto ? '<span class="tag auto">automatisch</span>' : `<span class="tag">übermittelt</span><br><span class="hint">${fmtDate(x.uebermittelt)}</span>`}</td></tr>`).join("")}</tbody></table>`
       : `<p class="empty">${rlReps.length ? "Keine Berichte für diesen Filter." : "Noch keine Daten vorhanden. Sobald Teilnehmer:innen oder Arbeitskreise eine Umfrage ausfüllen, stehen hier automatisch Berichte bereit."}</p>`;
   };
   const drawRL = () => {
-    const rep = rlReps.find(x => x._id === rlSel); if (!rep) return;
+    const base = rlReps.find(x => x._id === rlSel); if (!base) return;
     const box = $("#rl-view");
-    box.innerHTML = `<h3>Bericht</h3><div class="seg" role="group" aria-label="Berichtsversion wählen">${family(rep.typ).map(v => `<button type="button" data-v="${v}" aria-pressed="${v === rlVar}">${esc(VSHORT[v])}</button>`).join("")}</div>
-      <p class="hint" style="margin:-4px 0 14px">${esc(VARIANTS[rlVar])} – wählen Sie oben, welche Version Sie benötigen.</p>
-      <div class="report">${reportHTML(rep, rlVar)}</div><div class="ractions"><button class="btn btn-p" type="button" id="pdf2">Als PDF herunterladen</button></div>`;
-    box.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { rlVar = b.dataset.v; drawRL(); } });
-    box.querySelector("#pdf2").addEventListener("click", () => downloadPDF(rep, rlVar));
+    const canPick = base.typ !== "ma";
+    const rep = canPick && rlMass ? buildMeasureReport(rlRecs, base.gemeinde, base.jahr, rlMass) : base;
+    const v = rep.typ === "ma" ? "ma" : rlVar;
+    box.innerHTML = `<h3>Bericht</h3>
+      ${canPick ? `<div class="field"><label class="lbl" for="rl-mass" style="font-size:15px">Einzelne Maßnahme auswerten</label><select id="rl-mass">${measureOptions(rlRecs, base.gemeinde, base.jahr, rlMass)}</select></div>` : ""}
+      ${v !== "ma" ? `<div class="seg" role="group" aria-label="Berichtsversion wählen">${family(v).map(x => `<button type="button" data-v="${x}" aria-pressed="${x === v}">${esc(VSHORT[x])}</button>`).join("")}</div>` : ""}
+      <div class="report">${reportHTML(rep, v)}</div><div class="ractions"><button class="btn btn-p" type="button" id="pdf2">Als PDF herunterladen</button></div>`;
+    box.querySelector(".seg")?.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { rlVar = b.dataset.v; drawRL(); } });
+    box.querySelector("#rl-mass")?.addEventListener("change", e => { rlMass = e.target.value; drawRL(); });
+    box.querySelector("#pdf2").addEventListener("click", () => downloadPDF(rep, v));
   };
   const openRL = id => {
-    const rep = rlReps.find(x => x._id === id); if (!rep) return; rlSel = id; rlVar = rep.typ; renderRLList(); drawRL();
+    const rep = rlReps.find(x => x._id === id); if (!rep) return; rlSel = id; rlVar = rep.typ; rlMass = ""; renderRLList(); drawRL();
     if (matchMedia("(max-width:860px)").matches) $("#rl-view").scrollIntoView({block: "start"});
   };
   $("#rl-list").addEventListener("click", e => { const tr = e.target.closest("[data-id]"); if (tr) openRL(tr.dataset.id); });
@@ -1297,11 +1414,11 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
     $("#rl-list").innerHTML = '<p class="empty">Berichte werden geladen …</p>';
     const withSample = $("#rl-sample").checked;
     // sofort: automatisch bereitgestellte Berichte aus den Beispieldaten
-    rlReps = autoReports(withSample ? SAMPLE : []); renderRLList(); if (rlSel) drawRL();
+    rlRecs = withSample ? SAMPLE : []; rlReps = autoReports(rlRecs); renderRLList(); if (rlSel) drawRL();
     // danach: gespeicherte Antworten und übermittelte Berichte nachladen
     const [own, sent] = await Promise.all([store.all("antworten"), store.all("berichte")]);
-    const tx = sent.map(x => ({...x, typ: normTyp(x.typ), zeitraum: `Jahr ${x.jahr}`})).filter(x => withSample || !(x.m && x.m.sample)).sort((a, b) => new Date(b.uebermittelt) - new Date(a.uebermittelt));
-    rlReps = tx.concat(autoReports(own.concat(withSample ? SAMPLE : [])));
+    const tx = sent.map(x => ({...x, typ: normTyp(x.typ), zeitraum: x.typ === "ma" ? x.zeitraum : `Jahr ${x.jahr}`})).filter(x => withSample || !(x.m && x.m.sample)).sort((a, b) => new Date(b.uebermittelt) - new Date(a.uebermittelt));
+    rlRecs = own.concat(withSample ? SAMPLE : []); rlReps = tx.concat(autoReports(rlRecs));
     setStatus(); renderRLList(); if (rlSel && rlReps.some(x => x._id === rlSel)) drawRL();
   };
 
@@ -1310,15 +1427,58 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
   $("#akd-year").innerHTML = [yr, yr - 1].map(y => `<option>${y}</option>`).join("");
   const drawAKD = () => {
     if (!akGem) return;
-    const rep = buildReport(akdRecs, akdVar, akGem, $("#akd-year").value);
-    $("#akd-seg").innerHTML = family().map(v => `<button type="button" data-v="${v}" aria-pressed="${v === akdVar}">${esc(VSHORT[v])}</button>`).join("");
-    $("#akd-rep").innerHTML = `<div class="report">${reportHTML(rep, akdVar)}</div><div class="ractions"><button class="btn btn-p" type="button" id="pdf3">Als PDF herunterladen</button></div>`;
-    $("#pdf3").addEventListener("click", () => downloadPDF(rep, akdVar));
+    const yrSel = $("#akd-year").value, cur = $("#akd-mass").value;
+    $("#akd-mass").innerHTML = measureOptions(akdRecs, akGem, yrSel, cur);
+    const mass = $("#akd-mass").value;
+    const rep = mass ? buildMeasureReport(akdRecs, akGem, yrSel, mass) : buildReport(akdRecs, akdVar, akGem, yrSel);
+    const v = mass ? "ma" : akdVar;
+    $("#akd-seg").hidden = !!mass;
+    $("#akd-seg").innerHTML = family().map(x => `<button type="button" data-v="${x}" aria-pressed="${x === akdVar}">${esc(VSHORT[x])}</button>`).join("");
+    $("#akd-rep").innerHTML = `<div class="report">${reportHTML(rep, v)}</div><div class="ractions"><button class="btn btn-p" type="button" id="pdf3">Als PDF herunterladen</button></div>`;
+    $("#pdf3").addEventListener("click", () => downloadPDF(rep, v));
   };
   $("#akd-seg").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { akdVar = b.dataset.v; drawAKD(); } });
-  $("#akd-year").addEventListener("change", drawAKD);
+  $("#akd-year").addEventListener("change", () => { $("#akd-mass").value = ""; drawAKD(); });
+  $("#akd-mass").addEventListener("change", drawAKD);
   $("#ak-sample").addEventListener("change", () => renderAKD());
+  // Maßnahmen verwalten (nur eigene Gemeinde)
+  let massList = [], massEdit = null, massDel = null;
+  const isoFromDe = t => { const d = deToDate(t); return d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : ""; };
+  const editRow = x => `<tr class="mass-edit" data-id="${esc(x.id)}"><td><input type="text" class="m-name" value="${esc(x.name)}" placeholder="z. B. Kochkurs" aria-label="Name der Maßnahme"></td><td><input type="date" class="m-date" value="${isoFromDe(x.datum)}" aria-label="Datum"></td>
+    <td class="m-acts"><button class="btn btn-p" type="button" data-m="save">Speichern</button><button class="btn btn-g" type="button" data-m="cancel">Abbrechen</button></td></tr>`;
+  const drawMass = () => {
+    const rows = massList.slice().sort((a, b) => (deToDate(b.datum) || 0) - (deToDate(a.datum) || 0));
+    const body = (massEdit === "new" ? editRow({id: "new", name: "", datum: ""}) : "") + rows.map(x => massEdit === x.id ? editRow(x) :
+      `<tr data-id="${esc(x.id)}"><td>${esc(x.name)}</td><td>${esc(x.datum)}</td><td class="m-acts">${massDel === x.id
+        ? `<span class="hint">Wirklich löschen?</span><button class="btn btn-p del" type="button" data-m="delok">Ja, löschen</button><button class="btn btn-g" type="button" data-m="delno">Nein</button>`
+        : `<button class="btn btn-g" type="button" data-m="edit">Bearbeiten</button><button class="btn btn-g" type="button" data-m="del">Löschen</button>`}</td></tr>`).join("");
+    $("#mass-list").innerHTML = body ? `<div class="scroll"><table class="mass"><thead><tr><th>Maßnahme</th><th>Datum</th><th></th></tr></thead><tbody>${body}</tbody></table></div><p class="err" id="mass-err"></p>` : `<p class="empty">Noch keine Maßnahmen hinterlegt.</p>`;
+    const f = $("#mass-list .m-name"); if (f && !f.value) f.focus();
+  };
+  const saveMass = async () => { await massStore.set(akGem, massList); setStatus(); fillMeasures("b", chosen.b || ""); };
+  $("#mass-new").addEventListener("click", () => { massEdit = "new"; massDel = null; drawMass(); });
+  $("#mass-list").addEventListener("click", async e => {
+    const b = e.target.closest("[data-m]"); if (!b) return;
+    const tr = b.closest("tr"), id = tr.dataset.id, act = b.dataset.m;
+    if (act === "edit") { massEdit = id; massDel = null; drawMass(); }
+    else if (act === "cancel") { massEdit = null; drawMass(); }
+    else if (act === "del") { massDel = id; massEdit = null; drawMass(); }
+    else if (act === "delno") { massDel = null; drawMass(); }
+    else if (act === "delok") { massList = massList.filter(x => x.id !== id); massDel = null; drawMass(); await saveMass(); toast("Maßnahme gelöscht."); drawAKD(); }
+    else if (act === "save") {
+      const name = tr.querySelector(".m-name").value.trim().replace(/,/g, " –"), iso = tr.querySelector(".m-date").value;
+      if (!name || !iso) { $("#mass-err").textContent = "Bitte Name und Datum der Maßnahme angeben."; return; }
+      const datum = iso.split("-").reverse().join(".");
+      if (id === "new") massList.push({id: "m" + Date.now().toString(36), name, datum});
+      else massList = massList.map(x => x.id === id ? {...x, name, datum} : x);
+      massEdit = null; drawMass(); await saveMass(); toast("Maßnahme gespeichert.");
+    }
+  });
+  $("#mass-list").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest(".mass-edit")) { e.preventDefault(); e.target.closest("tr").querySelector("[data-m=save]").click(); } });
+  const loadMass = async () => { massEdit = null; massDel = null; $("#mass-list").innerHTML = '<p class="empty">Maßnahmen werden geladen …</p>'; massList = await massStore.get(akGem); drawMass(); };
+
   const renderAKD = async () => {
+    loadMass();
     $("#akd-gem").textContent = `${akGem} · ${regionOf(akGem)}`;
     const withSample = $("#ak-sample").checked;
     akdRecs = (withSample ? SAMPLE : []).filter(r => r.gemeinde === akGem); drawAKD();
