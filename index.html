@@ -194,7 +194,7 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .nextq{margin:14px 0 28px}
 .res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.res3 label>span:first-child{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.res3 label>span:first-child{display:block;font-size:15px;font-weight:600;margin-bottom:6px;white-space:nowrap}
 .unit{display:flex;align-items:center;gap:8px}.unit i{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
 .search{position:relative}.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute)}.search input{padding-left:40px}
 .results{margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:6px;max-height:300px;overflow:auto;display:grid;gap:2px}
@@ -210,6 +210,15 @@ footer{background:#0b4673;margin:0;color:#dbe8f3;font-size:14px;padding:22px 0}
 .scroll{overflow-x:auto}.rbody table{font-size:14px}.rbody td,.rbody th{padding:8px 6px}
 .join{background:var(--ytint);border-radius:14px;padding:20px}.join legend{float:left;width:100%;font-size:20px;color:var(--blue);margin-bottom:8px}.join legend+*{clear:both}.join .meet{background:var(--card)}
 table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}.m-acts .btn{min-height:38px;padding:6px 12px;font-size:15px}.m-acts .del{background:var(--bad)}
+.zeit{margin-top:14px}.zgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.zgrid .lbl{font-size:15px;margin-bottom:6px}.zgrid .wide{grid-column:span 2}
+.vcard{margin-top:22px;background:var(--ytint);border-radius:12px;padding:16px 18px}.vc-cta{margin:0 0 12px;font-size:15px}
+.vc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.vstack{display:flex;flex-direction:column;gap:8px;font-size:15px;min-width:0}.vs-item{display:flex;flex-direction:column;gap:1px;min-width:0}
+.vs-item i{font-style:normal;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}.vs-item a,.vs-item span,.vs-item b{overflow-wrap:anywhere}.vs-item b{font-size:17px}
+.vc-av{width:48px;height:48px;border-radius:50%;background:var(--blue);color:var(--on-blue);display:grid;place-items:center;font-weight:800}
+.vc-main{display:flex;flex-direction:column;gap:1px}.vc-main b{font-size:17px}.vc-main .hint{font-size:13px}
+.vc-links{display:flex;flex-direction:column;gap:3px;font-size:14px}.vc-links i{font-style:normal;color:var(--mute);display:inline-block;min-width:52px}
+@media(max-width:700px){.zgrid{grid-template-columns:1fr 1fr}}
 .cnt{font-size:12px;font-weight:700;color:var(--blue);background:var(--soft);border-radius:99px;padding:1px 7px;white-space:nowrap}
 .seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:4px;gap:4px;margin-bottom:12px;flex-wrap:wrap}
 .seg button{font:inherit;font-weight:700;font-size:15px;border:0;background:transparent;border-radius:7px;padding:8px 14px;cursor:pointer;color:var(--mute);min-height:40px}
@@ -355,17 +364,14 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
               <button class="btn btn-o nextq" type="button" data-goto="5">Weiter</button></fieldset>
 
             <div class="qstep" data-step="5" hidden>
-              <div class="q"><label class="l" for="b-wunsch">Was wünschen Sie sich? <span class="hint">freiwillig</span></label>
-                <textarea id="b-wunsch" name="Wunsch" rows="3" placeholder="Themen, Uhrzeiten, Orte …"></textarea></div>
+              <div class="q"><label class="l" for="b-wunsch">Welche Angebote wünschen Sie sich in Ihrer Gesunden Gemeinde? <span class="hint">freiwillig</span></label>
+                <textarea id="b-wunsch" name="Wunsch" rows="3" placeholder="z. B. Yoga am Abend, Kochkurs für Familien …"></textarea></div>
               <button class="btn btn-o nextq" type="button" data-goto="6">Weiter</button>
             </div>
 
             <fieldset class="q qstep join" data-step="6" hidden><legend>Beteiligen Sie sich aktiv!</legend>
               <p class="hint" style="margin:0 0 14px">Der Arbeitskreis Ihrer Gesunden Gemeinde <span data-chosen-name="b"></span> trifft sich regelmäßig und freut sich über neue Gesichter.</p>
-              <div class="meet">
-                <span class="cal" aria-hidden="true"><b>20</b><small>Jän</small></span>
-                <span><small>Nächste Arbeitskreissitzung</small><b>Mi, 20.01.2027 · 19:00 Uhr</b><small>Gemeindeamt, Sitzungssaal · Beispieltermin</small></span>
-              </div>
+              <div class="meet" id="b-meet" hidden></div>
               <label class="lbl" for="b-themen" style="font-size:16px;margin:16px 0 6px">Welche Themen wünschen Sie sich vom Arbeitskreis? <span class="hint">freiwillig</span></label>
               <textarea id="b-themen" name="Themenwunsch für den Arbeitskreis" rows="3" placeholder="z. B. Bewegung für Ältere, gesunde Jause in der Schule …"></textarea>
             </fieldset>
@@ -416,12 +422,22 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
               <input type="text" id="a-proj" name="Projekt" list="a-proj-list" placeholder="Maßnahme wählen oder eintippen" autocomplete="off" required><datalist id="a-proj-list"></datalist>
               <p class="hint" style="margin:6px 0 0">Tipp: Wählen Sie eine hinterlegte Maßnahme, damit Umfrage und Evaluation zusammen ausgewertet werden.</p></div>
 
-            <fieldset class="q"><legend>Zeitraum der Maßnahme <span class="hint">bei einer eintägigen Maßnahme zweimal dasselbe Datum</span></legend>
-              <div class="pair">
-                <label for="a-start">Beginn</label>
-                <input type="date" id="a-start" name="Projektstart" min="2020-01-01" max="2035-12-31" style="width:180px" required>
-                <label for="a-ende">Ende</label>
-                <input type="date" id="a-ende" name="Projektende" min="2020-01-01" max="2035-12-31" style="width:180px" required>
+            <fieldset class="q"><legend>Wann fand die Maßnahme statt?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="Art der Maßnahme" value="Einmalig" required><span>Einmalig (an einem Tag)</span></label>
+                <label class="opt"><input type="radio" name="Art der Maßnahme" value="Regelmäßig"><span>Regelmäßig (z. B. jeden Mittwoch)</span></label>
+              </div>
+              <div class="zeit" id="z-once" hidden>
+                <label class="lbl" for="a-datum">Datum</label>
+                <input type="date" id="a-datum" name="Datum" min="2020-01-01" max="2035-12-31" style="width:200px" disabled>
+              </div>
+              <div class="zeit" id="z-rep" hidden>
+                <div class="zgrid">
+                  <label><span class="lbl">Rhythmus</span><select name="Rhythmus" id="a-rhythmus" disabled><option>wöchentlich</option><option>alle 2 Wochen</option><option>monatlich</option></select></label>
+                  <label><span class="lbl">Wochentag</span><select name="Wochentag" id="a-wtag" disabled><option>Montag</option><option>Dienstag</option><option selected>Mittwoch</option><option>Donnerstag</option><option>Freitag</option><option>Samstag</option><option>Sonntag</option><option>unterschiedlich</option></select></label>
+                  <label><span class="lbl">von</span><input type="date" id="a-start" name="Projektstart" min="2020-01-01" max="2035-12-31" disabled></label>
+                  <label><span class="lbl">bis</span><input type="date" id="a-ende" name="Projektende" min="2020-01-01" max="2035-12-31" disabled></label>
+                </div>
               </div></fieldset>
 
             <fieldset class="q"><legend>1. Projekt durchgeführt?</legend>
@@ -444,9 +460,9 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
 
             <fieldset class="q"><legend>3. Welche Ressourcen waren geplant?</legend>
               <div class="res3">
-                <label><span>Zeit</span><span class="unit"><input type="number" name="Geplant: Zeit (Stunden)" min="0" max="99999" inputmode="numeric"><i>Stunden</i></span></label>
-                <label><span>Personen</span><span class="unit"><input type="number" name="Geplant: Personen" min="0" max="9999" inputmode="numeric"><i>Personen</i></span></label>
-                <label><span>Budget</span><span class="unit"><input type="number" name="Geplant: Budget (€)" min="0" max="9999999" inputmode="numeric"><i>€</i></span></label>
+                <label><span>Zeit (Stunden)</span><input type="number" name="Geplant: Zeit (Stunden)" min="0" max="99999" inputmode="numeric" placeholder="z. B. 12"></label>
+                <label><span>Personen (Anzahl)</span><input type="number" name="Geplant: Personen" min="0" max="9999" inputmode="numeric" placeholder="z. B. 4"></label>
+                <label><span>Budget (€)</span><input type="number" name="Geplant: Budget (€)" min="0" max="9999999" inputmode="numeric" placeholder="z. B. 300"></label>
               </div></fieldset>
 
             <fieldset class="q"><legend>4. Projektressourcen überschritten? <span class="hint">Zeit, Geld, Helfer:innen</span></legend>
@@ -490,9 +506,8 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
           <div class="card side">
             <span class="side-k">Unterstützung bei Bedarf</span>
             <h3>Fragen zu Planung oder Umsetzung?</h3>
-            <p class="hint" style="margin:0 0 16px">Die „Tut gut!“-Regionalkoordinator:innen unterstützen Ihren Arbeitskreis gerne – von der Projektidee bis zur Auswertung.</p>
-            <a class="btn btn-p" style="width:100%" href="https://www.noetutgut.at/" target="_blank" rel="noopener">Regionalkoordinator:in kontaktieren ↗</a>
-            <p class="hint" style="margin:10px 0 0">Kontaktdaten auf www.noetutgut.at</p>
+            <p class="hint" style="margin:0 0 14px">Ihre Regionalkoordinator:in unterstützt Ihren Arbeitskreis gerne – von der Projektidee bis zur Auswertung.</p>
+            <div id="a-contact" class="vstack"><a href="https://www.noetutgut.at/team" target="_blank" rel="noopener">Kontaktdaten auf www.noetutgut.at</a></div>
           </div>
         </aside>
       </div>
@@ -512,18 +527,18 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
       <a class="back" href="#">← Zurück zur Übersicht</a>
       <span class="side-k" style="margin-top:6px">Bereich für Arbeitskreise</span>
       <h2 class="ptitle">Login für Arbeitskreise</h2>
-      <p class="lead">Melden Sie sich mit Ihrer Gesunden Gemeinde und dem Zugangscode Ihres Arbeitskreises an. Sie sehen anschließend nur die Berichte Ihrer eigenen Gemeinde.</p>
+      <p class="lead">Melden Sie sich mit den Zugangsdaten Ihres Arbeitskreises an. Sie sehen anschließend nur die Daten Ihrer eigenen Gemeinde.</p>
       <form id="f-login-ak" class="card ak-login" novalidate>
-                <div class="gempick" data-for="l"></div>
-        <p class="err" id="l-pick-err"></p>
-        <div class="field" style="margin-top:16px"><label class="lbl" for="l-code">Zugangscode des Arbeitskreises</label>
-          <input type="password" id="l-code" inputmode="numeric" maxlength="4" autocomplete="off" style="width:160px;letter-spacing:.3em" required></div>
+                <div class="field"><label class="lbl" for="ak-mail">E-Mail</label>
+          <input type="email" id="ak-mail" autocomplete="username" placeholder="ak.gemeindename@noetutgut.at" required></div>
+        <div class="field"><label class="lbl" for="ak-pw">Passwort</label>
+          <input type="password" id="ak-pw" autocomplete="current-password" required></div>
         <p class="err" id="l-ak-err" role="alert"></p>
         <div class="acts" style="justify-content:stretch;margin-top:6px">
           <a class="btn btn-g" href="#">Abbrechen</a>
           <button class="btn btn-p" type="submit" style="flex:1">Anmelden</button>
         </div>
-        <div class="demo">Demo-Zugang für den Pilottest: beliebige Gemeinde wählen, Code <code>1234</code>. Sie sehen danach nur die Daten dieser Gemeinde.</div>
+        <div class="demo">Demo-Zugang für den Pilottest: E-Mail <code>ak.</code> + Gemeindename + <code>@noetutgut.at</code> (Umlaute als ae/oe/ue, Leerzeichen als Bindestrich), z. B. <code>ak.huerm@noetutgut.at</code> oder <code>ak.hofstetten-gruenau@noetutgut.at</code> · Passwort <code>tutgut</code></div>
       </form>
     </div>
   </section>
@@ -613,6 +628,20 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
         <p class="hint" style="margin:0 0 12px">Diese Maßnahmen stehen Teilnehmer:innen in der Umfrage zur Auswahl (Maßnahmen der letzten 3 Monate) und dem Arbeitskreis bei der Evaluation.</p>
         <div id="mass-list"></div>
       </div>
+      <div class="card" style="margin-bottom:18px">
+        <h3 style="margin:0 0 6px">Nächste Arbeitskreissitzung</h3>
+        <p class="hint" style="margin:0 0 14px">Wird Teilnehmer:innen am Ende der Umfrage als Einladung angezeigt.</p>
+        <form id="f-sitz" novalidate>
+          <div class="zgrid">
+            <label><span class="lbl">Datum</span><input type="date" id="sz-datum" min="2024-01-01" max="2035-12-31"></label>
+            <label><span class="lbl">Uhrzeit</span><input type="time" id="sz-zeit"></label>
+            <label class="wide"><span class="lbl">Ort</span><input type="text" id="sz-ort" placeholder="z. B. Gemeindeamt, Sitzungssaal"></label>
+          </div>
+          <label class="toggle" style="margin:14px 0 4px"><input type="checkbox" id="sz-hidden"> Soll in der Teilnehmer:innen-Umfrage nicht aufscheinen</label>
+          <p class="err" id="sz-err"></p>
+          <button class="btn btn-p" type="submit">Sitzung speichern</button>
+        </form>
+      </div>
       <div class="card">
         <div class="pair" style="justify-content:space-between;align-items:flex-end;margin-bottom:16px">
           <div><span class="hint">Ihre Gesunde Gemeinde</span><div style="font-size:22px;font-weight:800" id="akd-gem"></div></div>
@@ -665,6 +694,14 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
                  rl: {mail: "regionalkoordination@noetutgut.at", label: "„Tut gut!“ Regionalkoordinator:innen", home: "regionalleitung"},
                  ak: {label: "Arbeitskreis", home: "arbeitskreis"}};
   const PW = "tutgut";
+  // Passwörter liegen nur als SHA-256-Prüfsumme im Code (Demo-Zugänge, siehe Login-Hinweis)
+  const PW_HASH = {staff: "59ffd5c5780c2e205647e0fb7c327348bbacc4c5af75b54d6cc3c416ce7f3c8e", ak: "59ffd5c5780c2e205647e0fb7c327348bbacc4c5af75b54d6cc3c416ce7f3c8e"};
+  const sha = async t => { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("ggc:" + t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); };
+  const mailId = g => g.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const AK_MAIL = {}; for (const r of Object.keys(GEM)) for (const g of GEM[r]) AK_MAIL["ak." + mailId(g) + "@noetutgut.at"] = g;
+  let fails = 0, lockUntil = 0;
+  const locked = el => { const s = Math.ceil((lockUntil - Date.now()) / 1000); if (s > 0) { el.textContent = `Zu viele Fehlversuche. Bitte in ${s} Sekunden erneut versuchen.`; return true; } return false; };
+  const failed = (el, msg) => { fails++; if (fails >= 5) { lockUntil = Date.now() + 60000; fails = 0; locked(el); } else el.textContent = msg; };
   const RTYP = {q: "Quartalsbericht Gemeinde intern", j: "Jahresbericht Gemeinde intern", gl: "Jahresbericht für Gemeindeleitung"};
 
   const $ = s => document.querySelector(s);
@@ -786,7 +823,7 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
     if (v === "regionalleitung") renderRL();
     if (v === "arbeitskreis") renderAKD();
     if (v === "login") resetLogin();
-    if (v === "loginak") { $("#l-ak-err").textContent = ""; $("#l-code").value = ""; }
+    if (v === "loginak") { $("#l-ak-err").textContent = ""; $("#ak-pw").value = ""; }
     window.scrollTo(0, 0);
   };
   window.addEventListener("hashchange", show);
@@ -810,24 +847,31 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
     stepper($("#st-l"), ["Gruppe wählen", "Anmelden"], 1);
   });
   $("#l-back").addEventListener("click", resetLogin);
-  $("#f-login-ak").addEventListener("submit", e => {
+  $("#f-login-ak").addEventListener("submit", async e => {
     e.preventDefault();
-    const code = $("#l-code").value.trim(); $("#l-code").value = "";
-    if (!chosen.l) { $("#l-pick-err").textContent = "Bitte wählen Sie Ihre Gemeinde aus."; return; }
-    if (code !== AK_CODE) { $("#l-ak-err").textContent = "Der Zugangscode ist nicht korrekt."; return; }
-    role = "ak"; akGem = chosen.l;
+    const err = $("#l-ak-err"); if (locked(err)) return;
+    const m = $("#ak-mail").value.trim().toLowerCase(), p = $("#ak-pw").value; $("#ak-pw").value = "";
+    const g = AK_MAIL[m];
+    if (!g || (await sha(p)) !== PW_HASH.ak) { failed(err, "E-Mail oder Passwort ist nicht korrekt."); return; }
+    fails = 0; err.textContent = ""; role = "ak"; akGem = g; touch();
     try { sessionStorage.setItem("ggc_role", role); sessionStorage.setItem("ggc_akgem", akGem); } catch {}
     location.hash = USERS.ak.home; show();
   });
-  $("#f-login").addEventListener("submit", e => {
+  $("#f-login").addEventListener("submit", async e => {
     e.preventDefault();
+    if (locked($("#l-err"))) return;
     const m = $("#l-mail").value.trim().toLowerCase(), p = $("#l-pw").value;
     $("#l-pw").value = "";
-    if (m !== USERS[loginRole].mail || p !== PW) { $("#l-err").textContent = "E-Mail oder Passwort ist nicht korrekt."; return; }
-    role = loginRole; try { sessionStorage.setItem("ggc_role", role); } catch {}
+    if (m !== USERS[loginRole].mail || (await sha(p)) !== PW_HASH.staff) { failed($("#l-err"), "E-Mail oder Passwort ist nicht korrekt."); return; }
+    fails = 0; touch(); role = loginRole; try { sessionStorage.setItem("ggc_role", role); } catch {}
     location.hash = USERS[role].home; show();
   });
-  $("#logoutBtn").addEventListener("click", () => { role = null; akGem = null; try { sessionStorage.removeItem("ggc_role"); sessionStorage.removeItem("ggc_akgem"); } catch {} location.hash = ""; show(); });
+  const logout = () => { role = null; akGem = null; try { sessionStorage.removeItem("ggc_role"); sessionStorage.removeItem("ggc_akgem"); sessionStorage.removeItem("ggc_seen"); } catch {} location.hash = ""; show(); };
+  $("#logoutBtn").addEventListener("click", logout);
+  // Automatische Abmeldung nach 30 Minuten ohne Aktivität
+  const touch = () => { try { sessionStorage.setItem("ggc_seen", String(Date.now())); } catch {} };
+  for (const ev of ["click", "keydown"]) document.addEventListener(ev, () => { if (role) touch(); }, {passive: true});
+  setInterval(() => { if (!role) return; let t = 0; try { t = +sessionStorage.getItem("ggc_seen") || 0; } catch {} if (t && Date.now() - t > 30 * 60000) { logout(); toast("Aus Sicherheitsgründen wurden Sie nach 30 Minuten ohne Aktivität abgemeldet."); } }, 60000);
 
   /* ---------- Maßnahmen je Gemeinde (vom Arbeitskreis gepflegt) ---------- */
   const DEFAULT_MASS = [{name: "Wandertag", datum: "27.09.2026"}, {name: "Demenzvortrag", datum: "05.10.2026"}, {name: "Kochkurs", datum: "14.11.2026"}];
@@ -846,10 +890,38 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
       const all = LSO.get(); all[id] = list; LSO.set(all); return "local";
     }
   };
+  const DEFAULT_SITZUNG = {datum: "2027-01-20", zeit: "19:00", ort: "Gemeindeamt, Sitzungssaal", hidden: false, beispiel: true};
+  const LSS = {get() { try { return JSON.parse(localStorage.getItem("ggc_sitzungen") || "{}"); } catch { return {}; } }, set(v) { try { localStorage.setItem("ggc_sitzungen", JSON.stringify(v)); } catch {} }};
+  const sitzStore = {
+    async get(g) {
+      const id = gid(g), db = await getDb();
+      if (db) { try { const d = await Promise.race([db.doc("sitzungen/" + id).get(), new Promise((_, j) => setTimeout(() => j(0), 8000))]); if (d.exists) return d.data().sitzung; } catch {} }
+      return LSS.get()[id] || {...DEFAULT_SITZUNG};
+    },
+    async set(g, sitzung) {
+      const id = gid(g), db = await getDb();
+      if (db && canWriteDb) { try { await db.doc("sitzungen/" + id).set({gemeinde: g, sitzung, aktualisiert: new Date().toISOString()}); return "db"; } catch { canWriteDb = false; } }
+      const all = LSS.get(); all[id] = sitzung; LSS.set(all); return "local";
+    }
+  };
+  const WTAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], MON = ["Jän", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+  const renderMeet = async g => {
+    const box = $("#b-meet"), sz = await sitzStore.get(g);
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(sz.datum || "") ? new Date(sz.datum + "T12:00") : null;
+    if (!sz || sz.hidden || !d) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = `<span class="cal" aria-hidden="true"><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></span><span><small>Nächste Arbeitskreissitzung</small><b></b><small></small></span>`;
+    box.querySelector("b:not(.cal b)") || 0;
+    const spans = box.querySelectorAll(":scope > span:last-child > *");
+    spans[1].textContent = `${WTAG[d.getDay()]}, ${sz.datum.split("-").reverse().join(".")}${sz.zeit ? " · " + sz.zeit + " Uhr" : ""}`;
+    spans[2].textContent = (sz.ort || "") + (sz.beispiel ? (sz.ort ? " · " : "") + "Beispieltermin" : "");
+  };
   const massLabel = x => `${x.name}, ${x.datum}`;
   const deToDate = t => { const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(t || ""); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; };
   const fillMeasures = async (k, g) => {
     const list = (await massStore.get(g)).slice().sort((a, b) => (deToDate(b.datum) || 0) - (deToDate(a.datum) || 0));
+    if (k === "b") renderMeet(g);
+    if (k === "a") $("#a-contact").innerHTML = contactStack(regionOf(g));
     if (k === "a") { $("#a-proj-list").innerHTML = list.map(x => `<option value="${esc(massLabel(x))}">`).join(""); return; }
     const today = new Date(); today.setHours(23, 59, 59);
     const from = new Date(today); from.setDate(from.getDate() - 92);
@@ -949,12 +1021,20 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
   const why = (id, on) => { const w = document.getElementById(id), t = w.querySelector("textarea"); w.hidden = !on; t.disabled = !on; t.required = on; };
   const syncA = () => {
     const v = n => (fa.querySelector(`[name="${n}"]:checked`) || {}).value;
+    const art = v("Art der Maßnahme"), once = art === "Einmalig", regular = art === "Regelmäßig";
+    $("#z-once").hidden = !once; $("#a-datum").disabled = !once; $("#a-datum").required = once;
+    $("#z-rep").hidden = !regular; for (const id of ["#a-rhythmus", "#a-wtag", "#a-start", "#a-ende"]) { $(id).disabled = !regular; $(id).required = regular && (id === "#a-start" || id === "#a-ende"); }
     const d = v("Projekt durchgeführt"); why("why-durch", d === "Teilweise" || d === "Nein");
     const l = v("Laufzeit eingehalten"); why("why-lauf", l === "Nein, verkürzt" || l === "Nein, verlängert");
     why("why-res", v("Ressourcen überschritten") === "Deutlich");
   };
   fa.addEventListener("change", syncA);
   for (const id of ["#a-start", "#a-ende"]) $(id).addEventListener("input", e => e.target.setCustomValidity(""));
+  // Gewählte Maßnahme übernimmt ihr Datum
+  $("#a-proj").addEventListener("change", e => {
+    const m = /(\d{2})\.(\d{2})\.(\d{4})\s*$/.exec(e.target.value);
+    if (m && !fa.querySelector('[name="Art der Maßnahme"]:checked')) { fa.querySelector('[name="Art der Maßnahme"][value="Einmalig"]').checked = true; syncA(); $("#a-datum").value = `${m[3]}-${m[2]}-${m[1]}`; }
+  });
   const isoToDe = v => /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.split("-").reverse().join(".") : v;
 
   /* ---------- Absenden & speichern ---------- */
@@ -963,8 +1043,9 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
     for (const [k, v] of new FormData(form)) {
       if (!String(v).trim()) continue;
       if (["Gefallen", "Nicht gefallen", "Gut gelaufen", "Weniger gut gelaufen"].includes(k)) (out[k] = out[k] || []).push(v);
-      else out[k] = (k === "Projektstart" || k === "Projektende") ? isoToDe(String(v)) : String(v).trim();
+      else out[k] = (k === "Projektstart" || k === "Projektende" || k === "Datum") ? isoToDe(String(v)) : String(v).trim();
     }
+    if (out["Art der Maßnahme"] === "Einmalig" && out["Datum"]) { out["Projektstart"] = out["Projektende"] = out["Datum"]; delete out["Datum"]; }
     return out;
   };
   for (const form of [fb, fa]) form.addEventListener("submit", async e => {
@@ -1035,6 +1116,12 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
   const isQ = () => false;
   const family = t => t === "ma" ? ["ma"] : ["jo", "gl"];
   const deDate = s => { const m = /(\d{2})\.(\d{2})\.(\d{4})/.exec(s || "") || /(\d{2})\.(\d{4})/.exec(s || ""); if (!m) return 0; return m.length === 4 ? +new Date(+m[3], +m[2] - 1, +m[1]) : +new Date(+m[2], +m[1] - 1, 1); };
+  const zeitText = a => {
+    const s1 = a["Projektstart"] || "", e1 = a["Projektende"] || "";
+    const range = s1 === e1 ? (e1 || "–") : `${s1} – ${e1}`;
+    if (a["Art der Maßnahme"] === "Regelmäßig") return `${a["Rhythmus"] || "regelmäßig"}${a["Wochentag"] && a["Wochentag"] !== "unterschiedlich" ? ", " + a["Wochentag"] : ""} · ${range}`;
+    return range;
+  };
   const shortLauf = v => ({"Ja": "eingehalten", "Nein, verkürzt": "kürzer", "Nein, verlängert": "länger"})[v] || v || "–";
   const shortRes = v => ({"Nein": "im Rahmen", "Leicht": "leicht darüber", "Deutlich": "deutlich darüber"})[v] || v || "–";
   const buildReport = (all, typ, gem, year) => {
@@ -1050,7 +1137,7 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
         wieder: rs.filter(r => r.antworten["Kommt wieder"] === "Ja").length, erst: rs.filter(r => r.antworten["Zum ersten Mal dabei"] === "Ja").length};
     }).sort((a, b) => deDate(b.name) - deDate(a.name) || a.name.localeCompare(b.name, "de"));
     // Einzelmaßnahmen aus Sicht des Arbeitskreises
-    const mA = A.map(r => ({name: r.antworten["Projekt"] || "–", datum: r.antworten["Projektstart"] === r.antworten["Projektende"] ? (r.antworten["Projektende"] || "") : `${r.antworten["Projektstart"] || ""} – ${r.antworten["Projektende"] || ""}`,
+    const mA = A.map(r => ({name: r.antworten["Projekt"] || "–", datum: zeitText(r.antworten),
       durch: r.antworten["Projekt durchgeführt"] || "–", lauf: r.antworten["Laufzeit eingehalten"], res: r.antworten["Ressourcen überschritten"], tn: +r.antworten["Teilnehmer:innen"] || 0,
       gut: r.antworten["Gut gelaufen"] || [], wgut: r.antworten["Weniger gut gelaufen"] || [], _d: +recDate(r)}))
       .sort((a, b) => b._d - a._d).map(({_d, ...x}) => x);
@@ -1107,11 +1194,11 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
     if (!ak.length) facts.push("Für diese Maßnahme liegt noch keine Evaluation durch den Arbeitskreis vor.");
     S.push({t: "h", text: "Kernaussagen"}, {t: "bullets", items: facts});
     if (nB) S.push({t: "h", text: "Zufriedenheit der Teilnehmer:innen"}, {t: "stack", dist: ZU.map((z, i) => [z, m.zu[z] || 0, ZUC[i]]), total: nB},
-      {t: "h", text: "Was gefallen hat – und was nicht"}, {t: "duo", l: {title: "Hat gefallen", pairs: top(m.gef, 3), total: m.pos, c: "#5aa64a"}, r: {title: "Hat nicht gefallen", pairs: top(m.ngef, 3), total: nB - m.pos, c: "#d0644a"}},
+      {t: "h", text: "Rückmeldungen der Teilnehmer:innen"}, {t: "duo", l: {title: "Folgende Aspekte wurden positiv hervorgehoben", pairs: top(m.gef, 3), total: m.pos, c: "#5aa64a"}, r: {title: "Folgende Aspekte wurden negativ hervorgehoben", pairs: top(m.ngef, 3), total: nB - m.pos, c: "#d0644a"}},
       {t: "h", text: "Wirkung bei den Teilnehmer:innen"}, {t: "bars", pairs: [["Nehmen etwas für den Alltag mit", m.alltag], ["Kommen wieder", m.wieder], ["Bringen jemanden mit", m.mit], ["Zum ersten Mal dabei", m.erst]], total: nB});
     ak.forEach((a, i) => {
       const w = (v, b) => v + (b ? ` – ${b}` : "");
-      const rows = [["Zeitraum", a["Projektstart"] === a["Projektende"] ? (a["Projektende"] || "–") : `${a["Projektstart"] || ""} – ${a["Projektende"] || ""}`],
+      const rows = [["Zeitraum", zeitText(a)],
         ["Durchgeführt", w(a["Projekt durchgeführt"] || "–", a["Begründung Durchführung"])], ["Zeitrahmen", w(shortLauf(a["Laufzeit eingehalten"]), a["Begründung Laufzeit"])]];
       if (a["Geplant: Zeit (Stunden)"] || a["Geplant: Personen"] || a["Geplant: Budget (€)"]) rows.push(["Geplante Ressourcen", `${fmtN(a["Geplant: Zeit (Stunden)"])} Std. · ${fmtN(a["Geplant: Personen"])} Personen · ${fmtN(a["Geplant: Budget (€)"])} €`]);
       rows.push(["Ressourcen", w(shortRes(a["Ressourcen überschritten"]), a["Begründung Ressourcen"])], ["Teilnehmende", fmtN(a["Teilnehmer:innen"])],
@@ -1155,14 +1242,14 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
       S.push({t: "h", text: "Zusammenfassung"}, {t: "text", text: `Im ${rep.zeitraum} wurden in ${rep.gemeinde} ${nA} Maßnahmen vom Arbeitskreis evaluiert und ${nB} Rückmeldungen von Teilnehmer:innen gesammelt. ${nB ? pct(m.pos, nB) + " % der Teilnehmenden waren mit den Angeboten zufrieden, " + pct(m.erst, nB) + " % waren zum ersten Mal dabei." : ""}`});
       if (nB) S.push({t: "h", text: "Zufriedenheit"}, stack);
       if (mB.length) S.push({t: "h", text: "Maßnahmen im Vergleich"}, tblB(false));
-      S.push({t: "h", text: "Stärken und Verbesserungsfelder"}, {t: "duo", l: {title: "Kommt besonders gut an", pairs: top(m.gef, 3), total: m.pos, c: "#5aa64a"}, r: {title: "Verbesserungspotenzial", pairs: top(m.ngef, 3), total: nB - m.pos, c: "#d0644a"}});
+      S.push({t: "h", text: "Rückmeldungen der Teilnehmer:innen"}, {t: "duo", l: {title: "Folgende Aspekte wurden positiv hervorgehoben", pairs: top(m.gef, 3), total: m.pos, c: "#5aa64a"}, r: {title: "Folgende Aspekte wurden negativ hervorgehoben", pairs: top(m.ngef, 3), total: nB - m.pos, c: "#d0644a"}});
     } else {
       S.push({t: "h", text: "Kernaussagen"}, {t: "bullets", items: facts});
       if (nB) S.push({t: "h", text: "Zufriedenheit gesamt"}, stack);
       if (mB.length) S.push({t: "h", text: "Maßnahmen im Vergleich – Bewertung durch Teilnehmer:innen"}, tblB(true));
       if (mA.length) S.push({t: "h", text: "Maßnahmen im Vergleich – Evaluation durch den Arbeitskreis"}, tblA);
       if (nA) S.push({t: "h", text: "Arbeitskreis: Was lief gut, was weniger?"}, {t: "duo", l: {title: "Gut gelaufen", pairs: top(m.gut, 5), total: nA, c: "#5aa64a"}, r: {title: "Weniger gut gelaufen", pairs: top(m.wgut, 5), total: nA, c: "#d0644a"}});
-      if (nB) S.push({t: "h", text: "Teilnehmer:innen: Stärken und Verbesserungsfelder"}, {t: "duo", l: {title: "Hat gefallen", pairs: top(m.gef, 3), total: m.pos, c: "#5aa64a"}, r: {title: "Hat nicht gefallen", pairs: top(m.ngef, 3), total: nB - m.pos, c: "#d0644a"}});
+      if (nB) S.push({t: "h", text: "Rückmeldungen der Teilnehmer:innen"}, {t: "duo", l: {title: "Folgende Aspekte wurden positiv hervorgehoben", pairs: top(m.gef, 3), total: m.pos, c: "#5aa64a"}, r: {title: "Folgende Aspekte wurden negativ hervorgehoben", pairs: top(m.ngef, 3), total: nB - m.pos, c: "#d0644a"}});
       const q1 = uniq(m.begr), q2 = uniq(m.wuensche), q3 = uniq(m.themen);
       if (q3.length) S.push({t: "h", text: "Themenwünsche an den Arbeitskreis"}, {t: "quotes", items: q3.slice(0, 8)});
       if (q2.length) S.push({t: "h", text: "Wünsche und Anmerkungen der Teilnehmer:innen"}, {t: "quotes", items: q2.slice(0, 8)});
@@ -1171,6 +1258,29 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
     return S;
   };
 
+  // Digitale Visitenkarte: Regionalkoordination & -beratung je Region (Quelle: noetutgut.at/team)
+  const CONTACTS = {
+    "Industrieviertel": {name: "Julia Past", pos: "Regionalkoordinatorin Industrieviertel", tel: "+43 (676) 858 70 34427", mail: "julia.past@noetutgut.at"},
+    "Mostviertel": {name: "Mag.a Andrea Hebesberger", pos: "Regionalkoordinatorin Mostviertel", tel: "+43 (676) 858 70 34632", mail: "andrea.hebesberger@noetutgut.at"},
+    "NÖ Mitte": {name: "Herbert Wojta-Stremayr", pos: "Regionalkoordinator NÖ Mitte", tel: "+43 (676) 858 70 34416", mail: "herbert.wojta-stremayr@noetutgut.at"},
+    "Waldviertel": {name: "Alexandra Hofbauer, MBA", pos: "Regionalkoordinatorin Waldviertel", tel: "+43 (676) 858 70 34423", mail: "alexandra.hofbauer@noetutgut.at"},
+    "Weinviertel": {name: "Mag.a Claudia Deix", pos: "Regionalkoordinatorin Weinviertel", tel: "+43 (676) 858 70 34442", mail: "claudia.deix@noetutgut.at"}
+  };
+  const CTA = "Bei Fragen zu den Angeboten, der Umsetzung oder dem Status Ihrer Gesunden Gemeinde kontaktieren Sie gerne Ihre:n persönliche:n Regionalkoordinator:in. Wir freuen uns auf Ihre Anfragen!";
+  const initials = n => n.replace(/^(Mag\.a|Mag\.|Dr\.)\s+/, "").replace(/,.*$/, "").split(/[\s-]+/).filter(Boolean).map(x => x[0]).slice(0, 2).join("");
+  const contactStack = region => {
+    const c = CONTACTS[region]; if (!c) return `<a href="https://www.noetutgut.at/team" target="_blank" rel="noopener">Kontaktdaten auf www.noetutgut.at</a>`;
+    return `<div class="vs-item"><i>Name</i><b>${esc(c.name)}</b></div>
+      <div class="vs-item"><i>Position</i><span>${esc(c.pos)}</span></div>
+      <div class="vs-item"><i>Zuständige Region</i><span>${esc(region)}</span></div>
+      <div class="vs-item"><i>Telefon</i><a href="tel:${esc(c.tel.replace(/[^+\d]/g, ""))}">${esc(c.tel)}</a></div>
+      <div class="vs-item"><i>E-Mail</i><a href="mailto:${esc(c.mail)}">${esc(c.mail)}</a></div>
+      <div class="vs-item"><i>Homepage</i><a href="https://www.noetutgut.at/team" target="_blank" rel="noopener">www.noetutgut.at/team</a></div>`;
+  };
+  const vcardHTML = region => {
+    const c = CONTACTS[region]; if (!c) return "";
+    return `<div class="vcard"><p class="vc-cta">${esc(CTA)}</p><div class="vc"><span class="vc-av" aria-hidden="true">${esc(initials(c.name))}</span><div class="vstack">${contactStack(region)}</div></div></div>`;
+  };
   const barRow = (k, v, total, c) => `<div class="bar"><span>${esc(k)}</span><span class="t"><i style="width:${pct(v, total)}%;${c ? "background:" + c : ""}"></i></span><span class="v">${v} · ${pct(v, total)} %</span></div>`;
   const barsH = (pairs, total, c) => pairs.length ? `<div class="bars">${pairs.map(([k, v]) => barRow(k, v, total, c)).join("")}</div>` : `<p class="hint" style="margin:0">Keine Angaben.</p>`;
   const reportHTML = (rep, typ = rep.typ) => {
@@ -1188,7 +1298,7 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
       if (s.t === "quotes") return `<ul class="quotes">${s.items.map(x => `<li>${esc(x.t)}${x.n > 1 ? ` <span class="cnt">${x.n}×</span>` : ""}</li>`).join("")}</ul>`;
       return "";
     }).join("");
-    return head + `<div class="rbody">${body}<div class="rfoot">Erstellt am ${fmtDate(rep.erstellt)} · Gesunde Gemeinde Check (Pilotprojekt)${m.sample ? " · Dieser Bericht enthält erfundene Beispieldaten zur Demonstration." : ""}</div></div>`;
+    return head + `<div class="rbody">${body}${vcardHTML(rep.region)}<div class="rfoot">Erstellt am ${fmtDate(rep.erstellt)} · Gesunde Gemeinde Check (Pilotprojekt)${m.sample ? " · Dieser Bericht enthält erfundene Beispieldaten zur Demonstration." : ""}</div></div>`;
   };
 
   /* ---------- PDF ---------- */
@@ -1225,6 +1335,21 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
         need(7); doc.setFont("helvetica", "bold"); grey(); s.head.forEach((h, i) => (s.num || []).includes(i) ? doc.text(pdfText(h), xs[i] + cw[i] - 2, y + 3, {align: "right"}) : doc.text(pdfText(h), xs[i], y + 3)); doc.setFont("helvetica", "normal"); ink(); y += 5; doc.setDrawColor(221, 227, 233); doc.line(L, y, R, y); y += 1;
         for (const r of s.rows) { const cells = r.map((c, i) => doc.splitTextToSize(pdfText(c), cw[i] - 3)); const h = Math.max(...cells.map(c => c.length)) * 4.4 + 2; need(h); cells.forEach((c, i) => (s.num || []).includes(i) ? doc.text(c, xs[i] + cw[i] - 2, y + 3.6, {align: "right"}) : doc.text(c, xs[i], y + 3.6)); y += h; doc.line(L, y, R, y); y += .5; } y += 2; }
       else if (s.t === "quotes") { doc.setFontSize(9.5); for (const q of s.items) { const ls = doc.splitTextToSize(pdfText(`- ${q.t}${q.n > 1 ? ` (${q.n}x)` : ""}`), W); need(ls.length * 4.6); doc.text(ls, L, y + 3); y += ls.length * 4.6; } y += 2; }
+    }
+    const c = CONTACTS[rep.region];
+    if (c) {
+      doc.setFontSize(9.5); const cta = doc.splitTextToSize(pdfText(CTA), W - 10);
+      const rows = [["Name", c.name], ["Position", c.pos], ["Zuständige Region", rep.region], ["Telefon", c.tel], ["E-Mail", c.mail], ["Homepage", "www.noetutgut.at/team"]];
+      const hh = cta.length * 4.6 + rows.length * 5.6 + 14;
+      need(hh + 6); y += 4;
+      doc.setFillColor(255, 247, 209); doc.roundedRect(L, y, W, hh, 3, 3, "F");
+      ink(); doc.setFont("helvetica", "normal"); doc.text(cta, L + 5, y + 7);
+      let yy = y + 7 + cta.length * 4.6 + 3;
+      doc.setFillColor(11, 92, 148); doc.circle(L + 11, yy + 7, 6, "F"); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text(pdfText(initials(c.name)), L + 11, yy + 8.4, {align: "center"});
+      doc.setFontSize(9.5);
+      rows.forEach(([k, v], n) => { const ry = yy + 3 + n * 5.6; grey(); doc.setFont("helvetica", "normal"); doc.text(pdfText(k), L + 24, ry); ink(); doc.setFont("helvetica", n === 0 ? "bold" : "normal"); doc.text(pdfText(v), L + 58, ry); });
+      doc.setFont("helvetica", "normal");
+      y += hh + 4;
     }
     const n = doc.getNumberOfPages();
     for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(120, 130, 140);
@@ -1477,8 +1602,16 @@ table.mass td{vertical-align:middle}table.mass input{min-width:150px}.m-acts{dis
   $("#mass-list").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest(".mass-edit")) { e.preventDefault(); e.target.closest("tr").querySelector("[data-m=save]").click(); } });
   const loadMass = async () => { massEdit = null; massDel = null; $("#mass-list").innerHTML = '<p class="empty">Maßnahmen werden geladen …</p>'; massList = await massStore.get(akGem); drawMass(); };
 
+  const loadSitz = async () => { const sz = await sitzStore.get(akGem); $("#sz-datum").value = sz.datum || ""; $("#sz-zeit").value = sz.zeit || ""; $("#sz-ort").value = sz.ort || ""; $("#sz-hidden").checked = !!sz.hidden; $("#sz-err").textContent = ""; };
+  $("#f-sitz").addEventListener("submit", async e => {
+    e.preventDefault();
+    const sz = {datum: $("#sz-datum").value, zeit: $("#sz-zeit").value, ort: $("#sz-ort").value.trim(), hidden: $("#sz-hidden").checked};
+    if (!sz.hidden && (!sz.datum || !sz.ort)) { $("#sz-err").textContent = "Bitte Datum und Ort angeben – oder „nicht aufscheinen“ anhaken."; return; }
+    $("#sz-err").textContent = ""; await sitzStore.set(akGem, sz); setStatus(); toast("Sitzung gespeichert.");
+  });
+
   const renderAKD = async () => {
-    loadMass();
+    loadMass(); loadSitz();
     $("#akd-gem").textContent = `${akGem} · ${regionOf(akGem)}`;
     const withSample = $("#ak-sample").checked;
     akdRecs = (withSample ? SAMPLE : []).filter(r => r.gemeinde === akGem); drawAKD();
